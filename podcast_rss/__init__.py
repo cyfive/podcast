@@ -1,0 +1,72 @@
+import xml.etree.ElementTree as xml
+
+class PodcastRss:
+    def __init__(self, goole_scheme = True, apple_scheme = True):
+        self.goole_scheme = goole_scheme
+        self.apple_scheme = apple_scheme
+
+        self.rss_feed = xml.Element(
+            "rss",
+            attrib = {
+                'version': '2.0',
+                'xmlns:googleplay': 'http://www.google.com/schemas/play-podcasts/1.0',
+                'xmlns:itunes': 'http://www.itunes.com/dtds/podcast-1.0.dtd'
+            }
+        )
+
+
+    def add_channel(self, title, owner, author, description, image, language, link):
+        self.channel = xml.Element('channel')
+        self.rss_feed.append(self.channel)
+        
+        channel_title = xml.SubElement(self.channel, "title")
+        channel_title.text = title
+
+        channel_owner = xml.SubElement(self.channel, "googleplay:owner")
+        channel_owner.text = owner
+
+        channel_author = xml.SubElement(self.channel, "googleplay:author")
+        channel_author.text = owner
+
+        channel_description = xml.SubElement(self.channel, "description")
+        channel_description.text = description
+
+        channel_image = xml.SubElement(self.channel, "googleplay:image")
+        channel_image.text = image
+
+        channel_language = xml.SubElement(self.channel, "language")
+        channel_language.text = language
+
+        channel_link = xml.SubElement(self.channel, "link")
+        channel_link.text = link
+
+    def add_item(self, title, description, pubdate, enclosure, duration, guid):
+        item = xml.Element('item')
+        self.channel.append(item)
+
+        item_title = xml.SubElement(item, "title")
+        item_title.text = title
+
+        item_description = xml.SubElement(item, "description")
+        item_description.text = description
+
+        item_pubdate = xml.SubElement(item, "pubDate")
+        item_pubdate.text = pubdate
+
+        item_enclosure = xml.SubElement(item, "enclosure")
+        item_enclosure.set('url', enclosure['url'])
+        item_enclosure.set('type', enclosure['type'])
+        item_enclosure.set('length', enclosure['length'])
+        #item_enclosure.text = enclosure
+
+        item_duration = xml.SubElement(item, "itunes:duration")
+        item_duration.text = duration
+
+        item_guid = xml.SubElement(item, 'guid')
+        item_guid.set('isPermaLink', 'false')
+        item_guid.text = guid
+
+    def write(self, output_file):
+        rss_tree = xml.ElementTree(self.rss_feed)
+        rss_tree.write(output_file)
+
