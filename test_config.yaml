@@ -1,0 +1,10 @@
+use_google: True
+use_apple: False
+channel:
+  title: test channel
+  owner: test owner
+  author: test author
+  descriprion: test descriprion
+  image: http://localhost/image.jpg
+  language: ru_ru
+  link: http://localhost/

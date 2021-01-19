@@ -1,32 +1,88 @@
 import podcast_rss as rss
+import argparse
+import logging
+import sys
+import os
+import yaml
 
-new_rss = rss.PodcastRss()
+config = {}
 
-new_rss.add_channel(
-    title = 'test title',
-    owner = 'vasia@vasia.net',
-    author = 'Vasily V. Pupkin',
-    description = 'test description',
-    image = 'http://ya.ru/1.jpg',
-    language = 'ru_ru',
-    link = 'http://ya.ru/'
-)
+def get_settings():
+    global args
+    parser = argparse.ArgumentParser(description='Generate static RSS feed for podcast')
+    parser.add_argument('-c', '--config', type=str, help='Path to main podcast config file', default='./podcast.yaml')
+    parser.add_argument('--google', action='store_const', const=True, default=False, help='Use Google podcast scheme, default value: False')
+    parser.add_argument('--apple', action='store_const', const=True, default=True, help='Use Apple iTunes podcast scheme, default value: True')
+    
+    args = parser.parse_args(sys.argv[1:])
 
-new_rss.add_item(
-    title = 'test item',
-    description = 'item description',
-    pubdate='Tue, 14 Mar 2017 12:00:00 GMT',
-    enclosure={
-        'url': 'http://ya.ru/s0e0.mp3',
-        'type': 'audio/mpeg',
-        'length': '0'
-    },
-    duration='0',
-    guid='{0000-0000-0000-0000}'
+    config['use_google'] = args.google
+    config['use_apple'] = args.apple
 
-)
+    if os.path.exists(args.config):
+        try:
+            with open(args.config, 'r') as config_file:
+                try:
+                    config_yaml = yaml.safe_load(config_file)
+                except yaml.YAMLError as yaml_error:
+                    logging.error('Provided config is not valid yaml file')
+                    logging.error(yaml_error)
+        except OSError as e:
+            logging.error(e)
+        #
+        if 'use_google' in config_yaml:
+            config['use_google'] = config_yaml['use_google']
+        if 'use_apple' in config_yaml:
+            config['use_apple'] = config_yaml['use_apple']
+        if 'channel' in config_yaml:
+            config['channel'] = config_yaml['channel']
+        else:
+            logging.error('Channel configuration not found.')
+            exit(1)
+    else:
+        parser.print_help()
 
-new_rss.write(output_file='1.xml')
 
-#if __name__ == 'main':
-#
+def print_usage():
+    pass
+
+
+def main():
+    get_settings()
+
+    print(config)
+    pass
+
+
+#new_rss = rss.PodcastRss()
+
+#new_rss.add_channel(
+#    title = 'test title',
+#    owner = 'vasia@vasia.net',
+#    author = 'Vasily V. Pupkin',
+#    description = 'test description',
+#    image = 'http://ya.ru/1.jpg',
+#    language = 'ru_ru',
+#    link = 'http://ya.ru/'
+#)
+
+#new_rss.add_item(
+#    title = 'test item',
+#    description = 'item description',
+#    pubdate='Tue, 14 Mar 2017 12:00:00 GMT',
+#    enclosure={
+#        'url': 'http://ya.ru/s0e0.mp3',
+#        'type': 'audio/mpeg',
+#        'length': '0'
+#    },
+#    duration='0',
+#    guid='{0000-0000-0000-0000}'
+#)
+
+#new_rss.write(output_file='1.xml')
+
+if __name__ == '__main__':
+    # start logging from default level, after reading config
+    # switch to configured
+    logging.basicConfig(level=logging.INFO)
+    main()
