@@ -1,0 +1,34 @@
+---
+use_google:
+  type: boolean
+  required: False
+
+use_apple:
+  type: boolean
+  required: False
+
+channel:
+  type: dict
+  required: True
+  schema:
+    title:
+      type: string
+      required: True
+    owner:
+      type: string
+      required: True
+    author:
+      type: string
+      required: True
+    descriprion:
+      type: string
+      required: True
+    image:
+      type: string
+      required: True
+    language:
+      type: string
+      required: True
+    link:
+      type: string
+      required: True

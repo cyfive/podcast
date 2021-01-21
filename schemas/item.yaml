@@ -1,0 +1,34 @@
+---
+title:
+  type: string
+  required: True
+
+descriprion:
+  type: string
+  required: True
+
+pubdate:
+  type: date
+  required: True
+
+enclosure:
+  type: dict
+  required: True
+  schema:
+    url:
+      type: string
+      required: True
+    type:
+      type: string
+      required: True
+    length:
+      type: integer
+      required: True
+
+duration:
+  type: integer
+  required: True
+
+guid:
+  type: string
+  required: True
