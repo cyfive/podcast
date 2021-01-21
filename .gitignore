@@ -1,4 +1,4 @@
-podcast_rss/__pycache__/
+*/__pycache__/
 1.xml
 .vscode/
-venv
+venv/*
