@@ -4,8 +4,34 @@ import logging
 import sys
 import os
 import yaml
+import cerberus
 
+#static configuration
+logging_format = '%(asctime)s %(levelname)s %(message)s'
+#
 config = {}
+#
+schema_validator = cerberus.Validator()
+#
+schema_files = {}
+schema_files['config'] = 'schemas/config.yaml'
+schema_files['item'] = 'schemas/item.yaml'
+#
+schemas = {}
+# loading schemas
+for key, schema_file in schema_files.items():
+    if os.path.exists(schema_file):
+        try:
+            with open(schema_file, 'r') as schema_yaml:
+                try:
+                    schemas[key] = yaml.safe_load(schema_yaml)
+                except yaml.YAMLError as yaml_error:
+                    logging.error('File whith config schema is not valid yaml file')
+                    logging.error(yaml_error)
+                
+                schema_yaml.close()
+        except OSError as e:
+            logging.error(e)
 
 def get_settings():
     global args
@@ -29,6 +55,11 @@ def get_settings():
                     logging.error(yaml_error)
         except OSError as e:
             logging.error(e)
+        #
+        if not schema_validator.validate(config_yaml, schemas['config']):
+            logging.error('Config file schema is not valid!')
+            logging.error(str(schema_validator.errors))
+            sys.exit(1)
         #
         if 'use_google' in config_yaml:
             config['use_google'] = config_yaml['use_google']
@@ -84,5 +115,5 @@ def main():
 if __name__ == '__main__':
     # start logging from default level, after reading config
     # switch to configured
-    logging.basicConfig(level=logging.INFO)
+    logging.basicConfig(level=logging.INFO, format=logging_format)
     main()
