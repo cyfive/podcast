@@ -1,6 +1,8 @@
 ---
 use_google: True
 use_apple: False
+items_path: ./
+items_mask: *.yaml
 channel:
   title: test channel
   owner: test owner

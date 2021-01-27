@@ -7,6 +7,14 @@ use_apple:
   type: boolean
   required: False
 
+items_path:
+  type: boolean
+  required: False
+
+items_mask:
+  type: boolean
+  required: False
+
 channel:
   type: dict
   required: True

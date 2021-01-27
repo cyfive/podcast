@@ -63,25 +63,27 @@ def get_settings():
         #
         if 'use_google' in config_yaml:
             config['use_google'] = config_yaml['use_google']
+        #
         if 'use_apple' in config_yaml:
             config['use_apple'] = config_yaml['use_apple']
-        if 'channel' in config_yaml:
-            config['channel'] = config_yaml['channel']
+        #
+        if 'items_path' in config_yaml:
+            config['items_path'] = config_yaml['items_path']
         else:
-            logging.error('Channel configuration not found.')
-            exit(1)
+            config['items_path'] = './' # default value
+        #
+        if 'items_mask' in config_yaml:
+            config['items_mask'] = config_yaml['items_mask']
+        else:
+            config['items_mask'] = '*.yaml' # default value
     else:
         parser.print_help()
-
 
 def print_usage():
     pass
 
-
 def main():
     get_settings()
-
-    print(config)
     pass
 
 
