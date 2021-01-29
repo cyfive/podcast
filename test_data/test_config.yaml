@@ -1,7 +1,7 @@
 ---
 use_google: True
 use_apple: False
-items_path: ./
+items_path: ./test_data/items
 items_mask: *.yaml
 channel:
   title: test channel
