@@ -1,1 +1,10 @@
 ---
+title: item 05
+descriprion: item 05 descriprion
+pubdate: 2021-01-05 11:00:59+0300
+enclosure:
+  url: http://localhost/s01e05.mp3
+  type: test
+  length: 0
+duration: 0
+guid: 5117c947-108b-48ba-8555-97b07aeb986c
