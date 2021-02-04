@@ -76,7 +76,8 @@ def get_settings():
             logging.error('Config file schema is not valid!')
             logging.error(str(schema_validator.errors))
             sys.exit(1)
-        #
+        # check not required parameters
+        # TODO: refactor to use predefined dict and loop
         if 'use_google' in config_yaml:
             config['use_google'] = config_yaml['use_google']
         #
