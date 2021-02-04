@@ -8,11 +8,11 @@ use_apple:
   required: False
 
 items_path:
-  type: boolean
+  type: string
   required: False
 
 items_mask:
-  type: boolean
+  type: string
   required: False
 
 channel:

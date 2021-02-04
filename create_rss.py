@@ -68,6 +68,7 @@ def get_settings():
                 except yaml.YAMLError as yaml_error:
                     logging.error('Provided config is not valid yaml file')
                     logging.error(yaml_error)
+                    sys.exit(2)
         except OSError as e:
             logging.error(e)
         #
