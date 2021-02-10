@@ -99,9 +99,12 @@ def get_settings():
 def print_usage():
     pass
 
-def main():
-    get_settings()
+def make_rss():
     pass
+
+#def main():
+#    get_settings()
+#    pass
 
 
 #new_rss = rss.PodcastRss()
@@ -135,4 +138,5 @@ if __name__ == '__main__':
     # start logging from default level, after reading config
     # switch to configured
     logging.basicConfig(level=logging.INFO, format=logging_format)
-    main()
+    get_settings()
+    make_rss()
