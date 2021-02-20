@@ -96,9 +96,6 @@ def get_settings():
     else:
         parser.print_help()
 
-def print_usage():
-    pass
-
 def make_rss():
     pass
 
