@@ -11,5 +11,5 @@ channel:
   author: test author
   description: test descriprion
   image: http://localhost/image.jpg
-  language: ru_ru
+  language: ru
   link: http://localhost/
