@@ -143,42 +143,23 @@ def make_rss():
             logging.error(str(schema_validator.errors))
             sys.exit(1)
 
+        new_rss.add_item(
+            title = item_yaml['title'],
+            description = item_yaml['description'],
+            pubdate=item_yaml['pubdate'].isoformat(),
+            enclosure={
+                'url': item_yaml['enclosure']['url'],
+                'type': item_yaml['enclosure']['type'],
+                'length': str(item_yaml['enclosure']['length'])
+            },
+            duration=str(item_yaml['duration']),
+            guid=item_yaml['guid']
+        )
+
     if not os.path.isdir(config['rss_output']):
         os.makedirs(name=config['rss_output'], exist_ok=False)
     
     new_rss.write(output_file=os.path.join(config['rss_output'], config['rss_file']))
-
-#def main():
-#    get_settings()
-#    pass
-
-
-#new_rss = rss.PodcastRss()
-
-#new_rss.add_channel(
-#    title = 'test title',
-#    owner = 'vasia@vasia.net',
-#    author = 'Vasily V. Pupkin',
-#    description = 'test description',
-#    image = 'http://ya.ru/1.jpg',
-#    language = 'ru_ru',
-#    link = 'http://ya.ru/'
-#)
-
-#new_rss.add_item(
-#    title = 'test item',
-#    description = 'item description',
-#    pubdate='Tue, 14 Mar 2017 12:00:00 GMT',
-#    enclosure={
-#        'url': 'http://ya.ru/s0e0.mp3',
-#        'type': 'audio/mpeg',
-#        'length': '0'
-#    },
-#    duration='0',
-#    guid='{0000-0000-0000-0000}'
-#)
-
-#new_rss.write(output_file='1.xml')
 
 if __name__ == '__main__':
     # start logging from default level, after reading config
