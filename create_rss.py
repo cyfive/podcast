@@ -146,7 +146,7 @@ def make_rss():
         new_rss.add_item(
             title = item_yaml['title'],
             description = item_yaml['description'],
-            pubdate=item_yaml['pubdate'].isoformat(),
+            pubdate=item_yaml['pubdate'].strftime('%a, %d %b %Y %H:%M:%S %z'),
             enclosure={
                 'url': item_yaml['enclosure']['url'],
                 'type': item_yaml['enclosure']['type'],

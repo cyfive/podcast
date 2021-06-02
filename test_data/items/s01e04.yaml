@@ -3,7 +3,7 @@ title: item 04
 description: item 04 descriprion
 pubdate: 2021-01-04T11:00:59+03:00
 enclosure:
-  url: http://localhost/s01e04.mp3
+  url: http://example.com/s01e04.mp3
   type: audio/mpeg
   length: 0
 duration: 0
