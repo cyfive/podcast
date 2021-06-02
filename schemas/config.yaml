@@ -15,6 +15,14 @@ items_mask:
   type: string
   required: False
 
+rss_output:
+  type: string
+  required: False
+
+rss_file:
+  type: string
+  required: False
+
 channel:
   type: dict
   required: True
@@ -28,7 +36,7 @@ channel:
     author:
       type: string
       required: True
-    descriprion:
+    description:
       type: string
       required: True
     image:

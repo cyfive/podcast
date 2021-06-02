@@ -3,11 +3,13 @@ use_google: True
 use_apple: False
 items_path: ./test_data/items
 items_mask: '*.yaml'
+rss_output: ./out
+rss_file: rss.xml
 channel:
   title: test channel
   owner: test owner
   author: test author
-  descriprion: test descriprion
+  description: test descriprion
   image: http://localhost/image.jpg
   language: ru_ru
   link: http://localhost/
