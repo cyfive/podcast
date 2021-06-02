@@ -8,7 +8,7 @@ descriprion:
   required: True
 
 pubdate:
-  type: date
+  type: datetime
   required: True
 
 enclosure:

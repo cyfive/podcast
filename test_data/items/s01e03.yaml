@@ -1,7 +1,7 @@
 ---
 title: item 03
 descriprion: item 03 descriprion
-pubdate: 2021-01-03 11:00:59+0300
+pubdate: 2021-01-03T11:00:59+03:00
 enclosure:
   url: http://localhost/s01e03.mp3
   type: test

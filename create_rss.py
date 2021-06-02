@@ -17,7 +17,7 @@ import podcast_rss as rss
 import argparse
 import logging
 import sys
-import os
+import os, glob
 import yaml
 import cerberus
 
@@ -69,6 +69,7 @@ def get_settings():
                     logging.error('Provided config is not valid yaml file')
                     logging.error(yaml_error)
                     sys.exit(2)
+                config_file.close()
         except OSError as e:
             logging.error(e)
         #
@@ -78,6 +79,8 @@ def get_settings():
             sys.exit(1)
         # check not required parameters
         # TODO: refactor to use predefined dict and loop
+        config['channel'] = config_yaml['channel']
+        #
         if 'use_google' in config_yaml:
             config['use_google'] = config_yaml['use_google']
         #
@@ -85,7 +88,7 @@ def get_settings():
             config['use_apple'] = config_yaml['use_apple']
         #
         if 'items_path' in config_yaml:
-            config['items_path'] = config_yaml['items_path']
+            config['items_path'] = os.path.expanduser(config_yaml['items_path'])
         else:
             config['items_path'] = './' # default value
         #
@@ -93,11 +96,57 @@ def get_settings():
             config['items_mask'] = config_yaml['items_mask']
         else:
             config['items_mask'] = '*.yaml' # default value
+        #
+        if 'rss_output' in config_yaml:
+            config['rss_output'] = os.path.expanduser(config_yaml['rss_output'])
+        else:
+            config['rss_output'] = './out' # default value
+        #
+        if 'rss_file' in config_yaml:
+            config['rss_file'] = config_yaml['rss_file']
+        else:
+            config['rss_file'] = 'podcast.xml' # default value
+
+        return True
     else:
         parser.print_help()
+        return False
 
 def make_rss():
-    pass
+    new_rss = rss.PodcastRss(goole_scheme=config['use_google'], apple_scheme=config['use_apple'])
+
+    new_rss.add_channel(
+       title = config['channel']['title'],
+       owner = config['channel']['owner'],
+       author = config['channel']['author'],
+       description = config['channel']['description'],
+       image = config['channel']['image'],
+       language = config['channel']['language'],
+       link = config['channel']['link']
+    )
+
+    for item_filename in glob.glob(os.path.join(config['items_path'],config['items_mask'])):
+        try:
+            with open(item_filename, 'r') as item_file:
+                try:
+                    item_yaml = yaml.safe_load(item_file)
+                except yaml.YAMLError as yaml_error:
+                    logging.error('Provided config is not valid yaml file')
+                    logging.error(yaml_error)
+                    sys.exit(3)
+                item_file.close()
+        except OSError as e:
+            logging.error(e)
+        #
+        if not schema_validator.validate(item_yaml, schemas['item']):
+            logging.error(f'Validation schema for {item_filename} failed')
+            logging.error(str(schema_validator.errors))
+            sys.exit(1)
+
+    if not os.path.isdir(config['rss_output']):
+        os.makedirs(name=config['rss_output'], exist_ok=False)
+    
+    new_rss.write(output_file=os.path.join(config['rss_output'], config['rss_file']))
 
 #def main():
 #    get_settings()
@@ -135,5 +184,5 @@ if __name__ == '__main__':
     # start logging from default level, after reading config
     # switch to configured
     logging.basicConfig(level=logging.INFO, format=logging_format)
-    get_settings()
-    make_rss()
+    if get_settings():
+        make_rss()
