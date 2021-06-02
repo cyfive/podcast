@@ -1,10 +1,10 @@
 ---
 title: item 02
-descriprion: item 02 descriprion
+description: item 02 descriprion
 pubdate: 2021-01-02T11:00:59+03:00
 enclosure:
   url: http://localhost/s01e02.mp3
-  type: test
+  type: audio/mpeg
   length: 0
 duration: 0
 guid: 0576e00a-09b2-4852-88ca-f0b7118930f2

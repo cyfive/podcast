@@ -1,10 +1,10 @@
 ---
 title: item 04
-descriprion: item 04 descriprion
+description: item 04 descriprion
 pubdate: 2021-01-04T11:00:59+03:00
 enclosure:
   url: http://localhost/s01e04.mp3
-  type: test
+  type: audio/mpeg
   length: 0
 duration: 0
 guid: ec9f0ac2-5c3a-48e8-9111-c9758729dd23

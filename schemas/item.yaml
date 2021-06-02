@@ -3,7 +3,7 @@ title:
   type: string
   required: True
 
-descriprion:
+description:
   type: string
   required: True
 

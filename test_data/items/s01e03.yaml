@@ -1,10 +1,10 @@
 ---
 title: item 03
-descriprion: item 03 descriprion
+description: item 03 descriprion
 pubdate: 2021-01-03T11:00:59+03:00
 enclosure:
   url: http://localhost/s01e03.mp3
-  type: test
+  type: audio/mpeg
   length: 0
 duration: 0
 guid: 745e757f-b0a2-4dc4-bd10-ebf292936f2b
