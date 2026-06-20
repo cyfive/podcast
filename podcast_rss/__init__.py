@@ -28,7 +28,7 @@ class PodcastRss:
         self.rss_feed = xml.Element("rss", attrib=rss_attrib)
 
 
-    def add_channel(self, title, owner, author, description, image, language, link):
+    def add_channel(self, title, owner, author, description, image, language, link, category=''):
         self.channel = xml.Element('channel')
         self.rss_feed.append(self.channel)
         
@@ -44,6 +44,17 @@ class PodcastRss:
 
             channel_image = xml.SubElement(self.channel, "googleplay:image")
             channel_image.set('href', image)
+
+        if self.apple_scheme:
+            channel_author_itunes = xml.SubElement(self.channel, "itunes:author")
+            channel_author_itunes.text = author
+
+            channel_image_itunes = xml.SubElement(self.channel, "itunes:image")
+            channel_image_itunes.set('href', image)
+
+            if category:
+                channel_category = xml.SubElement(self.channel, "itunes:category")
+                channel_category.set('text', category)
 
         channel_description = xml.SubElement(self.channel, "description")
         channel_description.text = description

@@ -48,3 +48,6 @@ channel:
     link:
       type: string
       required: True
+    category:
+      type: string
+      required: False
