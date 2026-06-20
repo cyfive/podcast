@@ -43,7 +43,7 @@ class PodcastRss:
             channel_author.text = owner
 
             channel_image = xml.SubElement(self.channel, "googleplay:image")
-            channel_image.text = image
+            channel_image.set('href', image)
 
         channel_description = xml.SubElement(self.channel, "description")
         channel_description.text = description
