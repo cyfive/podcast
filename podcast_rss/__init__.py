@@ -20,14 +20,12 @@ class PodcastRss:
         self.google_scheme = google_scheme
         self.apple_scheme = apple_scheme
 
-        self.rss_feed = xml.Element(
-            "rss",
-            attrib = {
-                'version': '2.0',
-                'xmlns:googleplay': 'http://www.google.com/schemas/play-podcasts/1.0',
-                'xmlns:itunes': 'http://www.itunes.com/dtds/podcast-1.0.dtd'
-            }
-        )
+        rss_attrib = {'version': '2.0'}
+        if self.google_scheme:
+            rss_attrib['xmlns:googleplay'] = 'http://www.google.com/schemas/play-podcasts/1.0'
+        if self.apple_scheme:
+            rss_attrib['xmlns:itunes'] = 'http://www.itunes.com/dtds/podcast-1.0.dtd'
+        self.rss_feed = xml.Element("rss", attrib=rss_attrib)
 
 
     def add_channel(self, title, owner, author, description, image, language, link):
@@ -37,17 +35,18 @@ class PodcastRss:
         channel_title = xml.SubElement(self.channel, "title")
         channel_title.text = title
 
-        channel_owner = xml.SubElement(self.channel, "googleplay:owner")
-        channel_owner.text = owner
+        if self.google_scheme:
+            channel_owner = xml.SubElement(self.channel, "googleplay:owner")
+            channel_owner.text = owner
 
-        channel_author = xml.SubElement(self.channel, "googleplay:author")
-        channel_author.text = owner
+            channel_author = xml.SubElement(self.channel, "googleplay:author")
+            channel_author.text = owner
+
+            channel_image = xml.SubElement(self.channel, "googleplay:image")
+            channel_image.text = image
 
         channel_description = xml.SubElement(self.channel, "description")
         channel_description.text = description
-
-        channel_image = xml.SubElement(self.channel, "googleplay:image")
-        channel_image.text = image
 
         channel_language = xml.SubElement(self.channel, "language")
         channel_language.text = language
@@ -74,8 +73,9 @@ class PodcastRss:
         item_enclosure.set('length', enclosure['length'])
         #item_enclosure.text = enclosure
 
-        item_duration = xml.SubElement(item, "itunes:duration")
-        item_duration.text = duration
+        if self.apple_scheme:
+            item_duration = xml.SubElement(item, "itunes:duration")
+            item_duration.text = duration
 
         item_guid = xml.SubElement(item, 'guid')
         item_guid.set('isPermaLink', 'false')
