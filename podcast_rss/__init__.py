@@ -16,8 +16,8 @@
 import xml.etree.ElementTree as xml
 
 class PodcastRss:
-    def __init__(self, goole_scheme = True, apple_scheme = True):
-        self.goole_scheme = goole_scheme
+    def __init__(self, google_scheme = True, apple_scheme = True):
+        self.google_scheme = google_scheme
         self.apple_scheme = apple_scheme
 
         self.rss_feed = xml.Element(

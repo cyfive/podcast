@@ -113,7 +113,7 @@ def get_settings():
         return False
 
 def make_rss():
-    new_rss = rss.PodcastRss(goole_scheme=config['use_google'], apple_scheme=config['use_apple'])
+    new_rss = rss.PodcastRss(google_scheme=config['use_google'], apple_scheme=config['use_apple'])
 
     new_rss.add_channel(
        title = config['channel']['title'],
