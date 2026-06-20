@@ -62,6 +62,14 @@ class PodcastRss:
         channel_language = xml.SubElement(self.channel, "language")
         channel_language.text = language
 
+        channel_image_rss = xml.SubElement(self.channel, "image")
+        image_url = xml.SubElement(channel_image_rss, "url")
+        image_url.text = image
+        image_title = xml.SubElement(channel_image_rss, "title")
+        image_title.text = title
+        image_link = xml.SubElement(channel_image_rss, "link")
+        image_link.text = link
+
         channel_link = xml.SubElement(self.channel, "link")
         channel_link.text = link
 
