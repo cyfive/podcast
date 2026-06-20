@@ -7,7 +7,10 @@
 - `create_rss.py` — точка входа: парсит args → читает/валидирует конфиг → читает эпизоды → генерирует RSS
 - `podcast_rss/__init__.py` — класс `PodcastRss`, строит XML через `xml.etree.ElementTree`
 - `schemas/` — Cerberus-схемы валидации (`config.yaml`, `item.yaml`)
-- `test_data/` — тестовые YAML-данные
+- `schemas/` — Cerberus-схемы валидации (`config.yaml`, `item.yaml`)
+- `test_data/` — тестовые YAML-данные (конфиг + 5 эпизодов)
+- `tests/` — pytest-тесты (23 теста: 14 unit, 9 integration)
+- `PLAN.md` — список выполненных улучшений
 
 ## Команды
 - **Запуск**: `python create_rss.py -c test_data/test_config.yaml`
@@ -26,3 +29,8 @@
 - `test_walk.py` — черновик, не удалять без явного разрешения
 - `--google` / `--apple` имеют приоритет над полями `use_google` / `use_apple` в YAML-конфиге
 - `get_settings()` принимает опциональный `argv` для тестирования
+- `add_channel()` принимает опциональный `category` (itunes:category)
+- Неймспейсы, googleplay- и itunes-элементы добавляются условно (флаги `google_scheme`, `apple_scheme`)
+- Всегда добавляется стандартный RSS 2.0 `<image>` (url, title, link)
+- `make_rss(config)` принимает словарь конфига (нет глобального состояния)
+- Необязательные поля конфига заполняются дефолтами через цикл по `defaults` dict
